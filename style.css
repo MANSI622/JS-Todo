@@ -1,0 +1,60 @@
+
+
+
+html{
+    box-sizing: border-box;
+}
+
+
+*, *::after , *::before{
+    box-sizing:inherit;
+
+}
+
+:root{
+    --light-gray: #7284a1;
+}
+
+.input-section{
+    gap:3rem;
+    margin:3rem 0;
+}
+
+.todo-input{
+    flex-basis :60%;
+}
+
+
+.list-todo-heading > div {
+    font-weight: bold;
+    margin-top:2rem ;
+    font-size:1.5rem;
+    /* font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; */
+
+}
+
+.todo-no{
+    flex-basis: 3%;
+}
+
+.todo-detail{
+    flex-basis: 55%;
+}
+
+.todo-status{
+    flex-basis: 10%;
+}
+.todo-actions{
+    flex-basis: 15%;
+}
+
+.todo-items{
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    /* margin-left:1rem; */
+    /* color: var(--light-gray); */
+}
+
+.todo-items .todo-no{
+    /* color:black; */
+}
