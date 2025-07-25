@@ -39,6 +39,7 @@ html{
 
 .todo-detail{
     flex-basis: 55%;
+    width: 100%;
 }
 
 .todo-status{

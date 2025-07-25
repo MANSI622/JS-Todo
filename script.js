@@ -23,36 +23,57 @@ getPendingTools.addEventListener('click',() =>{
 
 
 
-function editTodo(event){
 
-let editButtonPress = event.target;
-let indexToEdit = Number(editButtonPress.getAttribute("todo-idx"));
-// let todoItem = event.target.parentElement.parentElement
- let detailDiv = document.querySelector(`div[todo-idx = "${indexToEdit}"]`);
- let input = document.querySelector(`input[todo-idx= "${indexToEdit}"]`);
-  detailDiv.style.display="none";
-  input.type='text'
-   input.value =  detailDiv.textContent;
 
+// function editTodo(event){
+
+// let editButtonPress = event.target;
+// let indexToEdit = Number(editButtonPress.getAttribute("todo-idx"));
+// // let todoItem = event.target.parentElement.parentElement
+//  let detailDiv = document.querySelector(`div[todo-idx = "${indexToEdit}"]`);
+//  let input = document.querySelector(`input[todo-idx= "${indexToEdit}"]`);
+//   detailDiv.style.display="none";
+//   input.type='text'
+//    input.value =  detailDiv.textContent;
+
+// }
+
+
+function editTodo(event) {
+    let editButtonPress = event.target;
+    let indexToEdit = Number(editButtonPress.getAttribute("todo-idx"));
+    let detailDiv = document.querySelector(`div[todo-idx="${indexToEdit}"]`);
+    let input = document.querySelector(`input[todo-idx="${indexToEdit}"]`);
+    
+    // Hide the detail text
+    detailDiv.style.display = "none";
+    
+    // Show and position the input
+    input.type = 'text';
+    input.style.display = 'block';
+    input.style.flexBasis = '55%';
+    input.style.width = '100%';    
+    input.value = detailDiv.textContent;
+    
+    
+    detailDiv.parentNode.insertBefore(input, detailDiv.nextSibling);
 }
-
 
 
 
 function saveEditTodo(event){
-    let input =event.target
-    let indexToEdit = Number(input.getAttribute("todo-idx"));
-    let detailDiv = document.querySelector(`div[todo-idx ="${indexToEdit}"]`);
-   
+    let input = event.target;
+    if(event.keyCode != 13) return; // Only proceed on Enter key
     
- console.log(event.keyCode  == 13);
- if(event.keyCode  == 13){
-    detailDiv.textContent = input.value
-    detailDiv.style.display  ="block";
-    input.value=''
-    input.type='hidden'
- }
+    let indexToEdit = Number(input.getAttribute("todo-idx"));
+    let detailDiv = document.querySelector(`div[todo-idx="${indexToEdit}"]`);
+    
+    detailDiv.textContent = input.value;
+    detailDiv.style.display = "block";
+    input.style.display = "none";
+    input.type = 'hidden';
 }
+
 
 function addTodo(todo, todoCount){
 
@@ -72,7 +93,7 @@ function addTodo(todo, todoCount){
 
     hiddenInput.type='hidden'
     rowDiv.classList.add("row")
-    hiddenInput.classList.add("form-control", "todo-detail")
+ 
     todoItem.classList.add("todo-items","d-flex" ,"flex-row", "justify-content-between" ,"align-items-center")
     todoNumber.classList.add("todo-no")
     todoDetail.classList.add("todo-detail" , "text-muted");
@@ -81,6 +102,7 @@ function addTodo(todo, todoCount){
     deleteButton.classList.add("btn", "btn-danger")
     finishButton.classList.add("btn", "btn-success" , "finish-todo")
     editButton.classList.add("btn" , "btn-warning", "edit-todo");
+    hiddenInput.classList.add("form-control", "todo-detail")
 
     editButton.textContent ="Edit"
     todoNumber.textContent= `${todoCount}`; 
@@ -95,7 +117,8 @@ function addTodo(todo, todoCount){
     todoItem.appendChild(todoDetail);
     todoItem.appendChild(todoStatus);
     todoItem.appendChild(todoActions);
-    todoItem.appendChild(hiddenInput)
+    todoItem.appendChild(hiddenInput);
+    
     deleteButton.setAttribute('todo-idx' , todoCount-1);
     editButton.setAttribute('todo-idx', todoCount-1);
     todoDetail.setAttribute('todo-idx', todoCount-1);
@@ -120,29 +143,27 @@ function reRenderTodos(){
         addTodo(ele, idx+1);
     })
 }
-function finishTodo (event) {
+function finishTodo(event) {
     let finishButtonPress = event.target;
     let indexToFinish = Number(finishButtonPress.getAttribute('todo-idx'));
-    if(todos[indexToFinish].status == "Finished"){
-        todos[indexToFinish].status == 'In Progress'
-        todos[indexToFinish].finishButtontext ='Finished' 
-    }
-    else{
- todos[indexToFinish].status ="Finished";
-    todos[indexToFinish].finishButtontext ='undo'
+    
+    if(todos[indexToFinish].status == "Finished") {
+        // Use single = for assignment
+        todos[indexToFinish].status = 'In Progress';
+        todos[indexToFinish].finishButtontext = 'Finished';
+    } else {
+        todos[indexToFinish].status = "Finished";
+        todos[indexToFinish].finishButtontext = 'Undo';
     }
    
-    todos.sort((a,b) =>{
-        if(a.status == 'Finished'){
-            return 1;
-        }
-        else{
-            return -1;
-        }
-    })
-    reRenderTodos()
+    // Sort todos with unfinished first
+    todos.sort((a,b) => {
+        if(a.status == 'Finished') return 1;
+        return -1;
+    });
+    
+    reRenderTodos();
 }
-
 inputBar.addEventListener('keyup', function toggleSaveButton(){
     let todoText = inputBar.value;
     if(todoText.length == 0) {
